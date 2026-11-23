@@ -1,0 +1,28 @@
+# Configuración del Worker "club-nautico-nube" (entrada única del Club Náutico).
+# RECONSTRUIDA el 23/11/2026 a partir de lo que Cloudflare tiene publicado (versión 6, 22/11/2026 16:40 UTC).
+# El original estaba en la PC desde la que se publicó con wrangler; si aparece, compáralo con este y quédate con el original.
+name = "club-nautico-nube"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+
+# Archivos estáticos (portal, tests, entrenamientos, asistencias). NO están en este repo: ver README.
+# "publico" es un nombre supuesto: usa la carpeta real que tenías al publicar.
+[assets]
+directory = "./publico"
+binding = "ASSETS"
+
+[[durable_objects.bindings]]
+name = "SYNC"
+class_name = "Sync"
+
+[[durable_objects.bindings]]
+name = "GUARDIA"
+class_name = "Guardia"
+
+# Ya aplicada en Cloudflare (ambas clases usan SQLite). No la cambies ni la borres.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Sync", "Guardia"]
+
+# Secrets (se cargan con "npx wrangler secret put NOMBRE", nunca se escriben aquí):
+#   ADMIN_TOKEN, SESSION_SECRET, TESTS_CLAVE, USUARIOS

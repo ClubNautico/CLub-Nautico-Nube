@@ -1,0 +1,10 @@
+# Nunca subir secretos ni archivos locales
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+*.pem
+node_modules/
+.wrangler/
+# Archivos estáticos: se publican desde sus propios repos o carpetas (ver README)
+publico/
